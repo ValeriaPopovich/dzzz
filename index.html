@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Домашнее задание по теме: Линейные и квадратные уравнения</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Comfortaa:wght@600;700&display=swap" rel="stylesheet">
+  <!-- MathJax for LaTeX rendering -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(','\\)'],['$','$']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root{
+      --bg:#f8fbfa;
+      --card:#ffffff;
+      --mint:#a9e6d1;
+      --rose:#f7c9d4;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --accent:#e6f7f2;
+      --shadow:0 10px 25px rgba(0,0,0,.08);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; background:linear-gradient(160deg,#fdf2f7 0%, #eefcf6 100%);
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+    }
+    header{
+      padding:32px 20px 12px; text-align:center;
+    }
+    .title{
+      font-family:Comfortaa, Inter, sans-serif; font-weight:700; font-size:clamp(22px,3.5vw,40px);
+      line-height:1.15; margin:0 0 10px; color:#0f172a;
+    }
+    .subtitle{color:var(--muted); font-size:14px;}
+    .note-global{
+      margin:14px auto 0; background:var(--accent); border-radius:16px; padding:10px 14px; width:min(920px,92%);
+      color:#0f5132; border:1px dashed #7bd2b4; font-size:14px;
+    }
+    .wrap{padding:24px; max-width:1100px; margin:0 auto;}
+    .grid{
+      display:grid; gap:18px;
+      grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+      align-items:stretch;
+    }
+    .card{
+      background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+      padding:18px 18px 16px; position:relative; overflow:hidden;
+    }
+    .chip{position:absolute; top:12px; right:12px; padding:6px 10px; border-radius:999px; font-size:12px; font-weight:600;}
+    .chip.linear{background:#fde7ee; color:#9b1c48;}
+    .chip.quad{background:#e6fbf4; color:#0b6b49;}
+    .card h3{margin:0 0 8px; font-size:18px; font-weight:700;}
+    .task{font-size:16px; margin:8px 0 14px;}
+    .mini-note{font-size:12px; color:#0b6b49; background:#eafaf4; padding:6px 10px; border-radius:12px; display:inline-block;}
+    .answer{
+      width:100%; padding:12px 14px; border:2px solid #eef2f7; border-radius:14px; font-size:16px;
+      transition:.2s border-color, .2s box-shadow; outline:none; background:#fbfdff;
+    }
+    .answer:focus{border-color:#86e3c3; box-shadow:0 0 0 6px rgba(134,227,195,.25)}
+    .answer.is-correct{border-color:#7bd2b4; box-shadow:0 0 0 4px rgba(123,210,180,.25)}
+    .answer.is-error{border-color:#f6a5bd; box-shadow:0 0 0 4px rgba(246,165,189,.25)}
+    .footer{
+      display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:28px auto 10px; max-width:920px;
+    }
+    .btn{
+      border:none; padding:12px 18px; border-radius:14px; font-weight:700; cursor:pointer; font-size:16px;
+      box-shadow:var(--shadow); transition:transform .05s ease-in-out, filter .2s, background .2s;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn.primary{background:linear-gradient(135deg, var(--mint), #8adcc1); color:#073b2e}
+    .btn.clear{background:linear-gradient(135deg, #fbd4df, #f8b8cc); color:#6d1433}
+    .btn.tg{background:#28a8e9; color:#fff}
+    .results{
+      margin:14px auto 40px; background:#fff; border-radius:18px; padding:14px 18px; max-width:920px; box-shadow:var(--shadow);
+      display:none; font-size:15px;
+    }
+    .ok{color:#066e3b}
+    .bad{color:#a21c34}
+    .muted{color:var(--muted)}
+    .b{font-weight:700}
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="title">Домашнее задание по теме: Линейные и квадратные уравнения</h1>
+    <div class="subtitle">Запиши ответ числом. Формулы &mdash; в формате LaTeX рендерятся автоматически.</div>
+    <div class="note-global">Для квадратных уравнений: если больше 1 ответа, укажи <b>больший</b> из них.</div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid" id="tasks">
+      <!-- ===== Блоки заданий ===== -->
+      <article class="card" data-id="t1">
+        <span class="chip linear">линейное</span>
+        <h3>6)</h3>
+        <div class="task">\( -8x - 3 = -6x; \)</div>
+        <input class="answer" placeholder="Ответ" />
+      </article>
+      <article class="card" data-id="t2">
+        <span class="chip linear">линейное</span>
+        <h3>12)</h3>
+        <div class="task">\( -1 - 3x = 2x + 1; \)</div>
+        <input class="answer" placeholder="Ответ" />
+      </article>
+      <article class="card" data-id="t3">
+        <span class="chip linear">линейное</span>
+        <h3>18)</h3>
+        <div class="task">\( 5(x - 6) = 2. \)</div>
+        <input class="answer" placeholder="Ответ" />
+      </article>
+
+      <article class="card" data-id="t4">
+        <span class="chip quad">квадратное</span>
+        <h3>3)</h3>
+        <div class="task">\( x^{2} - 144 = 0; \)</div>
+        <div class="mini-note">Если решений два &mdash; введи больший корень.</div>
+        <input class="answer" placeholder="Ответ" />
+      </article>
+      <article class="card" data-id="t5">
+        <span class="chip quad">квадратное</span>
+        <h3>6)</h3>
+        <div class="task">\( x^{2} - 16 = 0; \)</div>
+        <div class="mini-note">Если решений два &mdash; введи больший корень.</div>
+        <input class="answer" placeholder="Ответ" />
+      </article>
+      <article class="card" data-id="t6">
+        <span class="chip quad">квадратное</span>
+        <h3>9)</h3>
+        <div class="task">\( 10x^{2} = 80x; \)</div>
+        <div class="mini-note">Если решений два &mdash; введи больший корень.</div>
+        <input class="answer" placeholder="Ответ" />
+      </article>
+
+      <article class="card" data-id="t7">
+        <span class="chip quad">квадратное</span>
+        <h3>1)</h3>
+        <div class="task">\( x^{2} - 6x + 5 = 0; \)</div>
+        <div class="mini-note">Если решений два &mdash; введи больший корень.</div>
+        <input class="answer" placeholder="Ответ" />
+      </article>
+      <article class="card" data-id="t8">
+        <span class="chip quad">квадратное</span>
+        <h3>3)</h3>
+        <div class="task">\( x^{2} - 10x + 24 = 0; \)</div>
+        <div class="mini-note">Если решений два &mdash; введи больший корень.</div>
+        <input class="answer" placeholder="Ответ" />
+      </article>
+      <article class="card" data-id="t9">
+        <span class="chip quad">квадратное</span>
+        <h3>5)</h3>
+        <div class="task">\( x^{2} - 11x + 30 = 0; \)</div>
+        <div class="mini-note">Если решений два &mdash; введи больший корень.</div>
+        <input class="answer" placeholder="Ответ" />
+      </article>
+    </section>
+
+    <section class="footer">
+      <button class="btn primary" id="checkBtn">Проверить ответы</button>
+      <button class="btn clear" id="clearBtn">Очистить</button>
+      <a class="btn tg" href="https://t.me/lera_easy_math" target="_blank" rel="noopener">Telegram автора: @lera_easy_math</a>
+    </section>
+
+    <section id="results" class="results"></section>
+  </main>
+
+  <script>
+    const CHECK_ENABLED = true;
+
+    const ANSWERS = {
+      t1: -3/2,
+      t2: -2/5,
+      t3: 32/5,
+      t4: 12,
+      t5: 4,
+      t6: 8,
+      t7: 5,
+      t8: 6,
+      t9: 6
+    };
+
+    function parseNumber(value){
+      if(value==null) return NaN;
+      let v = String(value).trim().replace(/\s+/g,'');
+      if(!v) return NaN;
+      v = v.replace(',', '.');
+      if(/^[+-]?\d+(?:\.\d+)?\/[+-]?\d+(?:\.\d+)?$/.test(v)){
+        const [a,b] = v.split('/').map(Number);
+        return a / b;
+      }
+      return Number(v);
+    }
+
+    function saveState(){
+      const data = {};
+      document.querySelectorAll('.card').forEach(card=>{
+        const id = card.getAttribute('data-id');
+        const val = card.querySelector('.answer').value;
+        data[id] = val;
+      });
+      localStorage.setItem('hw_equations_state', JSON.stringify(data));
+    }
+
+    function loadState(){
+      try{
+        const raw = localStorage.getItem('hw_equations_state');
+        if(!raw) return;
+        const data = JSON.parse(raw);
+        document.querySelectorAll('.card').forEach(card=>{
+          const id = card.getAttribute('data-id');
+          if(data[id] != null){
+            card.querySelector('.answer').value = data[id];
+          }
+        });
+      }catch(e){}
+    }
+
+    function clearInputs(){
+      document.querySelectorAll('.answer').forEach(i=> { i.value=''; i.classList.remove('is-correct','is-error'); });
+      saveState();
+      document.getElementById('results').style.display='none';
+      document.getElementById('results').innerHTML='';
+    }
+
+    function approxEqual(a,b,eps=1e-6){
+      return Math.abs(a-b) <= eps;
+    }
+
+    function check(){
+      const out = document.getElementById('results');
+      if(!CHECK_ENABLED){
+        out.style.display='block';
+        out.innerHTML = '<span class="muted">Ответы сохранены (проверка отключена).</span>';
+        return;
+      }
+
+      let correct = 0, total = 0;
+      const details = [];
+
+      document.querySelectorAll('.answer').forEach(i=> i.classList.remove('is-correct','is-error'));
+
+      document.querySelectorAll('.card').forEach(card=>{
+        const id = card.getAttribute('data-id');
+        const inp = card.querySelector('.answer');
+        const user = parseNumber(inp.value);
+        const right = Number(ANSWERS[id]);
+        total++;
+        const ok = Number.isFinite(user) && approxEqual(user, right);
+        if(ok) correct++;
+        inp.classList.add(ok ? 'is-correct' : 'is-error');
+        const sign = ok ? '✅' : '❌';
+        details.push(`${sign} <span class="b">${card.querySelector('h3').textContent}</span> — ${ok ? '<span class="ok">верно</span>' : '<span class="bad">ошибка</span>'}`);
+      });
+
+      const percent = total ? Math.round((correct/total)*100) : 0;
+      const summary = `<div style="font-size:16px; margin-bottom:8px">Итоги: верно — <span class="ok b">${correct}</span>, ошибок — <span class="bad b">${total-correct}</span>, процент правильных — <span class="b">${percent}%</span>.</div>`;
+      const phrase = percent >= 75
+        ? '<div class="ok b">Отлично! Ты справился(лась) лучше чем 75% 👍 Молодец!</div>'
+        : '<div class="bad b">Хорошая попытка! Попробуй ещё раз — у тебя всё получится 💪</div>';
+
+      out.style.display='block';
+      out.innerHTML = summary + '<div class="muted" style="margin:8px 0 6px">Подробности:</div>' +
+        '<div style="display:grid; gap:6px">' + details.join('<br/>') + '</div>' + phrase;
+    }
+
+    document.getElementById('checkBtn').addEventListener('click', ()=>{ saveState(); check(); });
+    document.getElementById('clearBtn').addEventListener('click', clearInputs);
+    document.querySelectorAll('.answer').forEach(i=> i.addEventListener('input', saveState));
+
+    loadState();
+  </script>
+</body>
+</html>
